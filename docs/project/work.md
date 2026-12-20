@@ -11,5 +11,8 @@
 | [Slice 6](work/S006-read-only-setup-check.md) | Add a read-only setup diagnostic mode. | To do | None |
 | [Brief 8](work/B008-personal-memory.md) | Retain approved personal context across sessions. | In progress | None |
 | [Slice 12](work/S012-personal-memory-backup-discovery.md) | Recommend a personal memory backup approach. | To do | None |
+| [Slice 14](work/S014-trial-work-and-decision-loops.md) | Try lightweight work and decision loops on real examples. | Draft | None |
+| [Slice 15](work/S015-trial-memory-suggestions.md) | Try memory suggestions after durable corrections. | Draft | None |
+| [Slice 16](work/S016-trial-repeatable-behaviour-check.md) | Try comparing guidance on a recurring Kijun miss. | Draft | Needs an observed recurring miss. |
 
 Completed items remain in [work/](work/).

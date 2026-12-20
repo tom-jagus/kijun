@@ -33,6 +33,12 @@ user express intent and recognize the expected actions and stopping points.
 - Changes stay within the existing workflow guide, preserve unrelated content,
   and keep the examples short enough to scan without a separate tutorial.
 
+## Optional follow-up
+
+If [Slice 14](S014-trial-work-and-decision-loops.md) produces a useful example,
+consider showing how new evidence changes the next action or recommendation.
+That trial does not block delivery of the examples already agreed here.
+
 ## Tasks
 
 - [ ] Check the contract and relevant activity and Git skills against the four

@@ -75,8 +75,12 @@ conversation archive, or a competing source of project decisions.
 ## Open questions
 
 - Which backup and recovery approach should the user choose, if any?
-- Which sanitized ChatGPT sample will the user supply, and in what format?
-  No exports have been inspected yet.
+
+## Reviewed migration
+
+[Slice 13](S013-reviewed-memory-migration.md) records the accepted migration.
+The user supplied a summary, corrected outdated entries, and approved the
+resulting private memory. No further import is needed for this brief.
 
 ## Risks
 
