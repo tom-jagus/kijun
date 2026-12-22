@@ -269,3 +269,67 @@ Before editing, AI reads the current record, preserves unrelated changes, modifi
 AI retains useful, reliable and authorized information without fixed retention periods, revisiting records when used or when new evidence warrants refinement. Version control can support history and reversibility; deletion does not necessarily remove prior versions or information already disclosed.
 
 Lessons about how Kijun works inform shared Core improvements under the evolution policy. Personal preferences, project decisions and reusable knowledge remain at their appropriate sources rather than being duplicated. Future sessions benefit through selective discovery, not loading all previous work.
+
+## 3. Integrations
+
+Integrations make available capabilities accessible to AI without coupling Kijun to particular tools. A suitable AI harness is required, but it can be a command-line, desktop, web or other AI environment that supports the relevant Core resources and context access. Kijun does not require a separate execution engine, service registry or integration manager.
+
+### Capabilities
+
+Default behavior relies on the current harness and its environment. Optional capabilities improve convenience and efficiency without changing the methodology. The following groups describe what integrations can provide, not mandatory implementations:
+
+- **Interaction** - text input and output are the default. Voice input, spoken responses and asynchronous notifications are optional. Input and output tools can operate independently of Kijun; additional integration guidance is needed only when AI must discover or control them. Where supported, the user can switch between voice and text and interrupt playback. Spoken responses can follow the user's preferences without reading unnecessary technical output aloud.
+
+- **Workspace** - discover working directories, projects and existing sessions. AI can start work from any accessible directory, establish its scope and access relevant project resources. A general workspace, project locations and preferred layouts are defined in user context, not imposed by Kijun. Where supported, AI opens or resumes a focused workspace with the preferred layout on request, preserving the general session and avoiding unnecessary duplicate workspaces. Otherwise, work continues in the current environment where possible.
+
+- **Execution** - perform work in the current session by default. Available capabilities may support independent agents or sessions, parallel and background work, scheduling, event triggers, progress monitoring, guidance, cancellation and resumption. Independent work can continue without interrupting the originating conversation and, where supported, survive its closure.
+
+- **Work management** - discover and maintain goals, plans, work items, progress, decisions and dependencies through existing authoritative project records or simple Markdown files. A separate project management system is optional. Work items and execution assignments are distinct: neither requires the other.
+
+- **Information access** - retrieve and search context, project files, external sources and other authorized resources through available filesystem, application, network or connector capabilities. Use simple file and metadata searches by default; optional discovery integrations may provide enhanced search, indexes or knowledge graphs.
+
+AI discovers capabilities from its harness, environment, user context and enabled integration resources. It distinguishes configured preferences from capabilities that are actually available, authorized and usable. Default native behavior is sufficient when it meets the needs of the work. AI uses the user's preferred enabled integration when appropriate and available; otherwise it selects a suitable native capability, alternative or simple fallback.
+
+Delegated assignments should have discoverable status and results. Where supported, AI can determine whether work is awaiting execution, running, completed, blocked, failed or cancelled, locate deliverables, provide additional guidance and receive notifications. These are conceptual states, not required implementation names. Before restarting uncertain work, AI checks existing execution state to avoid duplication. Execution completion does not imply verification or acceptance.
+
+### Installation
+
+The repository separates universal resources from optional extensions:
+
+```text
+kijun/
+├── core/
+│   ├── AGENTS.md
+│   ├── policies/
+│   ├── skills/
+│   └── agents/
+├── integrations/
+├── extensions/
+│   ├── skills/
+│   ├── agents/
+│   └── integrations/
+├── docs/
+├── setup.sh
+├── README.md
+└── LICENSE
+```
+
+The `integrations/` directory provides reusable, tool-independent integration guidance and resources only when needed. Kijun introduces no mandatory integration implementations or universal adapter layer. A tool can be used directly if its available capabilities are sufficient.
+
+The `extensions/` directory contains optional specialized resources that complement the default system, including author-maintained workflow skills, agents and tool-specific integrations. Extensions can be reused by other users but are not part of the universal installation. Individual preferences and private information remain in context. Extensions are not a separate architectural component.
+
+`setup.sh` installs only universal resources. It uses `~/.agents/` as the preferred shared discovery location where supported, with symbolic links to the repository rather than duplicated resources. Users manually enable desired extensions, including harness-specific links, configuration adaptations or supporting scripts. Once enabled and properly configured, these resources are discovered and used automatically. Other user-defined extension locations can also be supported.
+
+Setup is selective, repeatable, transparent, non-destructive and reversible. It preserves unrelated configurations and runtime data, reports conflicting destinations instead of silently overwriting them, and removes only installation-managed resources when reversed. Linked resources reflect repository changes subject to the harness's loading behavior. Installation does not require populated context, registered projects or background services.
+
+### Compatibility
+
+Tool independence does not guarantee that every harness discovers all Kijun resources natively. A compatible environment can use them directly; other environments may need manual configuration or an optional integration extension. Tool-specific adaptations remain separate from universal guidance, and replacing a tool does not require changing the methodology.
+
+Unavailable optional capabilities should reduce convenience or efficiency rather than prevent unrelated work. AI continues with suitable alternatives within existing authority and reports material limitations. It may suggest a missing capability or configuration when useful, but does not silently install additional tools, expand permissions or introduce material cost, risk or information disclosure. If a necessary capability is unavailable, AI identifies the limitation instead of claiming an equivalent outcome.
+
+For example, self-review and evidence-based verification can continue without an independent reviewer, but must not be presented as independent review. Synchronous work is not background execution, and a response in the current session is not an asynchronous notification. Direct context discovery remains available without a graph or index.
+
+The underlying systems own their configuration, model and session runtime, workspace and application state, execution status, project records, generated discovery data, credentials, temporary files, logs and caches. AI retrieves and uses relevant information without maintaining duplicate runtime or project records. Durable context retains useful outcomes at their authoritative locations.
+
+Integration capabilities and extensions respect Core policies and user authorization. Underlying tools provide technical permissions and isolation where supported; agents receive only the access necessary for their assignments. Integrations cannot expand authority, weaken restrictions or make unrelated work dependent on their availability.
