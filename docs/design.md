@@ -204,17 +204,17 @@ Optional definitions in `extensions/agents/` follow the same manual enablement a
 
 ## 2. Context
 
-Context is a working knowledge system, not an archive of conversations. AI discovers and maintains information as part of ordinary work so that useful knowledge, decisions and progress remain available across sessions and harnesses.
+Context is a working knowledge system, not an archive of conversations. AI discovers and maintains information as part of ordinary work so useful knowledge, decisions and progress remain available across sessions and harnesses.
 
 ### Organization
 
-Context has two storage locations:
+Context is maintained at two levels:
 
-- **Main context** - the user's overall context in `~/.kijun/`, optionally overridden through `KIJUN_CONTEXT_DIR`. It remains independent of the Kijun repository and can be stored in a separate, user-owned version-controlled repository.
+- **Main context** - user-owned context in `~/.kijun/`, optionally overridden through `KIJUN_CONTEXT_DIR`. It remains independent of the Kijun repository and can use separate version-controlled storage.
 
-- **Project context** - information specific to a project, maintained in its repository or other authoritative project records. When a dedicated directory is needed, `.kijun/` within the project is the default. Existing projects do not need to be reorganized to use Kijun.
+- **Project context** - information specific to a project, maintained in its repository or other authoritative project records. When a dedicated context directory is needed, `.kijun/` within the project is the default. Existing projects do not need to be reorganized.
 
-The main context starts with a small structure:
+The main context starts with:
 
 ```text
 ~/.kijun/
@@ -224,48 +224,48 @@ The main context starts with a small structure:
 └── interaction/
 ```
 
-Project context can use the same work, knowledge and interaction directories where useful. Further organization develops according to actual needs, without a prescribed directory hierarchy.
+Project context can use the work, knowledge and interaction directories where useful. Further organization develops according to need. Kijun remains usable without an initial context directory or populated profile; AI establishes missing context progressively as reliable information becomes available, without inventing preferences.
 
-The four context types determine where information belongs:
+Four context types determine where information belongs:
 
-- **Personal** - essential information in `profile.md`, including the user's background, communication and working preferences, environment, resource locations, and any user-specific standing authority already granted. Additional details can be referenced rather than loaded at initialization. Project-specific conventions belong to project context; personal information remains in the main context.
+- **Personal** - essential information in `profile.md`: background, communication and working preferences, environment, resource locations and user-specific standing authority already granted. Reference further details as needed. Personal information remains in the main context; project conventions belong to project context.
 
-- **Work** - responsibilities, priorities, projects, plans, progress, decisions and outstanding work. Main context provides the overall picture across projects, while project context contains detailed records. Existing project documentation and management systems remain authoritative; references and necessary summaries support discovery without duplicating project state. Simple Markdown work records are sufficient when no project management system exists.
+- **Work** - responsibilities, priorities, plans, progress, decisions and outstanding work. Main context provides the overall picture; project context contains detailed records. Existing project documentation and management systems remain authoritative. References and dated summaries support discovery without duplicating project state. Simple Markdown records suffice when no project management system exists.
 
-- **Knowledge** - established information, research findings, procedures, solutions and validated lessons. Records retain relevant evidence, applicability and useful unsuccessful approaches so that future work can build on past experience.
+- **Knowledge** - established information, findings, procedures, solutions and validated lessons, including evidence, applicability and useful unsuccessful approaches.
 
-- **Interaction** - significant requests, commitments, feedback, observations and unresolved questions that have lasting value and do not yet belong in another context type. When information becomes an established preference, decision or lesson, AI moves or refines it into the appropriate record instead of retaining duplicate conversation summaries.
+- **Interaction** - significant requests, commitments, feedback, observations and unresolved questions with lasting value that do not yet belong in another context type. Move or refine established preferences, decisions and lessons into the appropriate record rather than retain duplicate summaries.
 
-Information has a global, domain, project or task scope, independent of its physical location and type. Store it at the broadest scope where it remains valid and authorized. A project-specific lesson can become reusable domain knowledge once its wider applicability is established.
+Information has a global, domain, project or task scope, independent of its location and type. Store it at the most appropriate scope where it remains useful, valid and authorized. More specific applicable information normally guides work within existing restrictions; specificity alone does not override stronger evidence, explicit user restrictions or policies.
 
-Context files use Markdown with lightweight YAML front matter. Each Kijun context record, including the profile, identifies its `type`, `scope` and `purpose`. A `subject` identifies the applicable domain, project or task when needed. Update dates, verification dates, source references, tags and related records can be included where useful. AI maintains meaningful metadata and relationships as it works. The content structure follows the purpose of the record rather than a fixed template. Existing authoritative documents do not need to be converted to this format.
+Every Kijun context record, including the profile, uses Markdown with YAML front matter containing `type`, `scope` and `purpose`, plus `subject` when applicable to a domain, project or task. Update and verification dates, source references, tags and related records can be added as needed. AI maintains meaningful metadata and relationships. Record structure follows its purpose; existing authoritative documents need not be converted.
 
-Markdown links and optional relationship metadata prepare context for graph-based discovery. They describe meaningful connections without requiring a manually maintained registry, backlinks or graph. Credentials, secrets, temporary files, execution logs, caches and active session state remain outside durable context. Personal or private information must not be copied into shared project records without authorization.
+Markdown links and optional relationship metadata prepare records for graph-based discovery. No manually maintained registry or backlinks are required. Credentials, secrets, temporary files, execution logs, caches and active session state remain outside durable context. Private information must not be copied into shared project records without authorization.
 
 ### Discovery
 
-At initialization, interactive sessions resolve the main context directory independently of the working directory, load the essential profile and identify the working environment, available capabilities and relevant scope. General sessions retrieve information across activities and projects as needed; focused sessions also discover the relevant project context. Workers and reviewers receive only the context necessary for their assignments.
+Interactive sessions resolve the main context independently of their working directory, load the essential profile when available and discover their environment, capabilities and scope. General sessions retrieve information across activities; focused sessions also discover project context. Workers and reviewers receive only necessary, authorized assignment context.
 
-During work, AI automatically searches relevant directories, filenames, metadata, content and references before asking the user to repeat information. The profile identifies working directories, project locations and other user-specific resources. AI uses these and available project records to locate a requested project, inspect its current state and retrieve its context. Project references can help discovery without a mandatory registry.
+AI automatically searches relevant directories, filenames, metadata, content and references before asking the user to repeat information. It uses locations from the profile and available project records to discover projects and inspect their current state, without requiring a project registry.
 
-AI follows authoritative sources rather than relying on summaries when accuracy or freshness matters. It investigates contradictions, checks time-sensitive information when relevant and reports unresolved limitations. If the necessary context cannot be located or distinguished reliably, AI asks for clarification only when it prevents responsible progress.
+AI consults authoritative records when accuracy matters, refreshes relevant context during active sessions and checks time-sensitive information before relying on it. It investigates contradictions, reports unresolved limitations and asks only when missing or ambiguous information prevents responsible progress.
 
-Optional discovery integrations can provide indexes or knowledge graphs across main and project context or other authorized project resources. AI is responsible for automatic generation and maintenance of these derived representations; the user never needs to maintain nodes or relationships manually. Inferred relationships remain distinguishable from established ones and lead back to original evidence.
+Optional integrations can provide indexes or knowledge graphs across authorized main and project context and project resources. AI manages their generation and maintenance automatically; the user never needs to maintain nodes or relationships manually. Inferred relationships remain distinct from established ones and refer back to original evidence. Derived representations respect the access and disclosure boundaries of their sources.
 
-Graphs and indexes are discovery aids, not authoritative context. Corrections belong in the original records, and derived data reflects those changes through regeneration or updates. Generated data remains separate from durable context and must be rebuildable. When a graph or index is unavailable or stale, AI can retrieve information directly from the original files. No database, graph engine or indexing service is required.
+Graphs and indexes aid discovery but are never authoritative. AI corrects original records and updates derived data to reflect changes and removals, avoiding reliance on stale or no longer authorized information. Generated data remains separate from durable context and must be rebuildable. Direct file discovery remains available if an index or graph is missing or stale. No database or indexing service is required.
 
 ### Management
 
-AI uses the context-management skill to maintain context throughout the lifecycle of work. Meaningful events trigger updates rather than requiring explicit requests or relying only on session-end summaries.
+AI uses the context-management skill throughout the work. Meaningful events automatically trigger a context assessment and any necessary updates, without explicit requests or dependence on session-end summaries.
 
-Relevant events include an established preference, a confirmed decision, material work progress, a completed assignment, a validated finding, a correction or a change that makes existing information obsolete. Before retaining information, AI evaluates its lasting usefulness, reliability, applicable scope, existing records and authorization. Incidental feedback such as dissatisfaction with a particular paragraph should not automatically become a permanent preference.
+Events include established preferences, confirmed decisions, material progress, completed assignments, validated findings, corrections and obsolete information. AI assesses lasting usefulness, reliability, scope, existing records and authorization. Incidental feedback does not automatically establish a permanent preference.
 
-AI updates information where it belongs. It adds a record when useful knowledge is missing, refines an existing record when information changes, consolidates overlapping information and removes obsolete or redundant material when justified. If no lasting change is needed, it leaves context unchanged. Information promotion moves or refines validated knowledge into a broader applicable scope while retaining necessary references and project-specific evidence.
+AI adds missing knowledge, refines changed records, consolidates overlap and removes obsolete or redundant information when justified. If nothing durable changes, it makes no update. Validated knowledge can be promoted to a broader applicable scope, preserving relevant references and project-specific evidence. User corrections are reflected in affected authoritative records and references rather than appended as contradictions.
 
-Work context reflects material state changes as they occur, including unfinished work and preliminary findings, without representing them as accepted decisions. Maintaining and verifying necessary persistent updates is part of completing work, including delegated assignments. If an update cannot be made or verified, AI reports that limitation rather than claiming continuity has been established.
+Work context reflects material state changes as they occur, without waiting for acceptance, distinguishing unfinished work and preliminary findings from accepted decisions. Identifying, saving and verifying necessary persistent updates is part of completing work, including delegated assignments. AI reports any update that cannot be made or verified.
 
-To coordinate concurrent updates, AI reads the current record before editing, changes only the relevant information, preserves unrelated changes and uses available concurrency protections. Conflicts are investigated rather than silently overwritten. Significant updates to shared or authoritative records respect the user's access and disclosure boundaries.
+Before editing, AI reads the current record, preserves unrelated changes, modifies only relevant information and uses available concurrency protections. Conflicts are investigated rather than silently overwritten.
 
-AI retains information for as long as it remains useful, reliable and authorized rather than enforcing a fixed retention period. It revisits records when they are used or new evidence warrants refinement. Version control can help preserve useful history and reversibility, but removing a file does not necessarily remove prior versions or information already disclosed.
+AI retains useful, reliable and authorized information without fixed retention periods, revisiting records when used or when new evidence warrants refinement. Version control can support history and reversibility; deletion does not necessarily remove prior versions or information already disclosed.
 
-Feedback and experience also inform improvements under the evolution policy. AI distinguishes a personal preference, a project decision, a reusable lesson and a weakness in Kijun itself, making the corresponding improvement at its source instead of recording the same information in multiple places. Future sessions benefit through shared resources and selective discovery without loading all previous work.
+Lessons about how Kijun works inform shared Core improvements under the evolution policy. Personal preferences, project decisions and reusable knowledge remain at their appropriate sources rather than being duplicated. Future sessions benefit through selective discovery, not loading all previous work.
